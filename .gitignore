@@ -1,0 +1,13 @@
+docs/superpowers/
+private/
+.superpowers/
+_site/
+.quarto/
+__pycache__/
+_generated/
+cv/*.pdf
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
