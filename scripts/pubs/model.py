@@ -66,7 +66,7 @@ def normalize(record: dict) -> dict | None:
         "authors": [format_name(a.get("full_name", "")) for a in authors],
         "me_index": me_index,
         "author_count": record.get("author_count", len(authors)),
-        "collaboration": collabs[0]["value"] if collabs else None,
+        "collaboration": ", ".join(c["value"] for c in collabs) or None,
         "journal": format_journal(info),
         "year": int(year),
         "arxiv": arxiv[0]["value"] if arxiv else None,

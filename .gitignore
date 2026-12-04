@@ -4,7 +4,6 @@ private/
 _site/
 .quarto/
 __pycache__/
-_generated/
 cv/*.pdf
 *.aux
 *.log

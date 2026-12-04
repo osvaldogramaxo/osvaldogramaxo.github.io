@@ -36,7 +36,7 @@ def test_normalize_me_index_first_author(sample_records):
 def test_collaboration_without_me_in_authors(sample_records):
     p = normalize(by_id(sample_records, 2840001))
     assert p["me_index"] is None
-    assert p["collaboration"] == "LIGO Scientific"
+    assert p["collaboration"] == "LIGO Scientific, Virgo, KAGRA"
     assert classify(p) == "collaboration"
 
 
