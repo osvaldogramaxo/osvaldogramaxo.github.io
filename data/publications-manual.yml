@@ -1,0 +1,42 @@
+# Hand-edited additions to the publication list.
+#
+# The Publications page is built automatically from INSPIRE-HEP every week.
+# Use this file only for what INSPIRE gets wrong or doesn't know about.
+#
+# extra:      papers INSPIRE doesn't list (e.g. outside physics).
+#             Each needs: title, authors (list, as you want them shown), year.
+#             Optional: journal (e.g. "Expert Syst. Appl. 250, 123891"; leave out
+#             for a preprint), doi, arxiv, code, badge.
+#             If INSPIRE later lists the same paper (same DOI or arXiv number),
+#             the entry here is ignored automatically, so there are no duplicates.
+#
+# overrides:  tweaks to papers INSPIRE does list. "match" picks the paper by
+#             doi, arxiv or id. Then any of:
+#               badge:  text shown in the coloured badge (replaces "First author")
+#               pin:    true  -> shown first in its list
+#               note:   short line shown under the paper
+#               code:   link to the code (adds a "Code" button)
+#               hidden: true  -> not shown at all
+#
+# Do NOT add unpublished work here: this site is public.
+
+extra:
+  - title: "Evaluating the generalization ability of deep learning models: an application on sugar content estimation from hyperspectral images of wine grape berries"
+    authors: ["R. Silva", "O. Gramaxo Freitas", "P. Melo-Pinto"]
+    journal: "Expert Syst. Appl. 250, 123891"
+    year: 2024
+    doi: "10.1016/j.eswa.2024.123891"
+
+  - title: "Boosting the performance of SOTA convolution-based networks with dimensionality reduction: An application on hyperspectral images of wine grape berries"
+    authors: ["R. Silva", "O. Gramaxo Freitas", "P. Melo-Pinto"]
+    journal: "Intell. Syst. Appl. 19, 200252"
+    year: 2023
+    doi: "10.1016/j.iswa.2023.200252"
+
+overrides:
+  - match: {doi: "10.1088/1361-6382/ac0455"}
+    badge: "Lead author (alphabetical)"
+
+  - match: {arxiv: "2410.16565"}
+    pin: true
+    note: "Contribution: data analysis within the coherent WaveBurst group"
