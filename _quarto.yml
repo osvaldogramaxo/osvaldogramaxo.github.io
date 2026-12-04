@@ -1,0 +1,36 @@
+project:
+  type: website
+  render:
+    - index.qmd
+    - research.qmd
+    - publications.qmd
+    - cv.qmd
+    - code.qmd
+  resources:
+    - assets/
+    - cv/cv-public.pdf
+  pre-render: python scripts/build_publications.py
+
+website:
+  title: "Osvaldo Gramaxo de Freitas"
+  site-url: "https://osvaldogramaxo.github.io"
+  navbar:
+    left:
+      - text: Research
+        href: research.qmd
+      - text: Publications
+        href: publications.qmd
+      - text: CV
+        href: cv.qmd
+      - text: Code
+        href: code.qmd
+  page-footer:
+    center: "© 2026 Osvaldo Gramaxo de Freitas · Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      dark: [cosmo, theme/_common.scss, theme/dark.scss]
+      light: [cosmo, theme/_common.scss, theme/light.scss]
+    toc: false
+    smooth-scroll: true

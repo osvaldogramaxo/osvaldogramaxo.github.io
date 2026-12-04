@@ -11,3 +11,5 @@ cv/*.pdf
 *.out
 *.fls
 *.fdb_latexmk
+
+/.quarto/

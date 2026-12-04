@@ -1,0 +1,13 @@
+/*-- scss:defaults --*/
+$body-bg: #12161c;
+$body-color: #e6e9ee;
+$primary: #7fb2ff;
+$link-color: #7fb2ff;
+$navbar-bg: #12161c;
+$navbar-fg: #e6e9ee;
+$footer-bg: #12161c;
+$border-color: #2a313b;
+
+/*-- scss:rules --*/
+:root { --og-ink: #e6e9ee; --og-muted: #aab4c0; --og-accent: #7fb2ff; --og-card: #1a1f27; --og-border: #2a313b; --og-pill: #232a33; --og-badge-bg: #3a3115; --og-badge-fg: #ffd77a; --og-thumb: #1c3550; }
+.navbar { border-bottom: 1px solid #262c35; }
