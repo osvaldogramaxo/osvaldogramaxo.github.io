@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-OVERRIDE_KEYS = ("badge", "pin", "note", "code", "hidden")
+OVERRIDE_KEYS = ("badge", "pin", "note", "code", "hidden", "journal")
 
 
 def load_manual(path: Path) -> dict:

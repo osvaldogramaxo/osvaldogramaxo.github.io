@@ -66,3 +66,18 @@ def test_erratum_ignored(sample_records):
     assert p["journal"] == "Phys. Rev. D 110, 064037"
     assert p["year"] == 2024
     assert p["me_index"] == 2
+
+
+def test_me_by_inspire_profile_link(sample_records):
+    r = by_id(sample_records, 2857001)
+    r["authors"][0] = {"full_name": "Freitas, Osvaldo G.",
+                       "record": {"$ref": "https://inspirehep.net/api/authors/1903474"}}
+    p = normalize(r)
+    assert p["me_index"] == 0
+    assert p["authors"][0] == "O. Gramaxo Freitas"
+
+
+def test_other_freitas_not_me(sample_records):
+    r = by_id(sample_records, 3050001)
+    r["authors"] = [{"full_name": "Freitas, Felipe F.", "record": {"$ref": "https://inspirehep.net/api/authors/1317288"}}]
+    assert normalize(r)["me_index"] is None

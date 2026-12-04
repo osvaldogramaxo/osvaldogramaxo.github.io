@@ -53,3 +53,10 @@ def test_repo_manual_file_parses():
     m = load_manual(REPO / "data" / "publications-manual.yml")
     assert len(m["extra"]) == 2
     assert len(m["overrides"]) == 2
+
+
+def test_override_journal_correction():
+    out = merge([inspire_paper(doi="10.1088/1361-6382/ac0455", journal="Class. Quant. Grav. 68, 155010")],
+                {"extra": [], "overrides": [{"match": {"doi": "10.1088/1361-6382/ac0455"},
+                                             "journal": "Class. Quant. Grav. 38, 155010"}]})
+    assert out[0]["journal"] == "Class. Quant. Grav. 38, 155010"

@@ -17,6 +17,7 @@
 #               note:   short line shown under the paper
 #               code:   link to the code (adds a "Code" button)
 #               hidden: true  -> not shown at all
+#               journal: corrected journal reference, if INSPIRE's is wrong
 #
 # Do NOT add unpublished work here: this site is public.
 
@@ -36,6 +37,7 @@ extra:
 overrides:
   - match: {doi: "10.1088/1361-6382/ac0455"}
     badge: "Lead author (alphabetical)"
+    journal: "Class. Quant. Grav. 38, 155010"   # INSPIRE lists volume 68 by mistake
 
   - match: {arxiv: "2410.16565"}
     pin: true

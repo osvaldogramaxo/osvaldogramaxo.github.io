@@ -2,6 +2,8 @@
 import re
 
 ME_ORCID = "0000-0002-2898-1256"
+ME_INSPIRE_RECID = 1903474
+ME_DISPLAY_NAME = "O. Gramaxo Freitas"
 COLLAB_AUTHOR_THRESHOLD = 20
 
 
@@ -37,6 +39,9 @@ def format_journal(pub_info: dict) -> str | None:
 
 
 def _is_me(author: dict) -> bool:
+    ref = (author.get("record") or {}).get("$ref", "")
+    if ref.rstrip("/").endswith(f"/{ME_INSPIRE_RECID}"):
+        return True
     for i in author.get("ids", []):
         if i.get("schema") == "ORCID" and i.get("value") == ME_ORCID:
             return True
@@ -63,7 +68,8 @@ def normalize(record: dict) -> dict | None:
     return {
         "id": f"inspire:{record['control_number']}",
         "title": record["titles"][0]["title"],
-        "authors": [format_name(a.get("full_name", "")) for a in authors],
+        "authors": [ME_DISPLAY_NAME if i == me_index else format_name(a.get("full_name", ""))
+                    for i, a in enumerate(authors)],
         "me_index": me_index,
         "author_count": record.get("author_count", len(authors)),
         "collaboration": ", ".join(c["value"] for c in collabs) or None,
