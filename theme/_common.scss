@@ -30,7 +30,7 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .research-card:hover { border-color: var(--og-accent); color: var(--og-ink); }
 .research-card img { width: 100%; height: 100%; object-fit: cover; margin: 0; background: var(--og-thumb); }
 .research-card .body { padding: .9rem 1rem; }
-.research-card strong { display: block; font-family: Inter, system-ui, sans-serif; font-size: 1rem; margin-bottom: .25rem; }
+.research-card strong { display: block; color: var(--og-ink); font-family: Inter, system-ui, sans-serif; font-size: 1rem; margin-bottom: .25rem; }
 .research-card span { font-size: .9rem; color: var(--og-muted); line-height: 1.45; display: block; }
 
 /* Publications */

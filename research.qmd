@@ -1,3 +1,35 @@
 ---
 title: "Research"
 ---
+
+Every gravitational-wave measurement rests on a waveform model, and the accuracy those models need grows with each improvement in detector sensitivity. Numerical relativity (NR) is the most accurate description of these signals, but it is too expensive to use directly in inference. My research uses machine learning to close this gap, and develops the inference and search methods that use the resulting models.
+
+## Neural surrogates of numerical relativity {#surrogates}
+
+![](assets/research/surrogates.svg){width=240 fig-align="left" fig-alt=""}
+
+Only a few hundred NR simulations of binary black holes are available, too few to train a neural network from scratch. I introduced a two-stage strategy: networks are first pre-trained on large datasets generated with a waveform approximant, then fine-tuned on SXS simulations. The resulting model of the dominant mode, **DANSur**, reaches median mismatches of a few 10⁻⁵ with held-out NR simulations and generates over a million waveforms in under a tenth of a second on a GPU ([Phys. Rev. D 112, 043026](https://doi.org/10.1103/7bkx-hs53)).
+
+Its modular extension, **DANSur_HM**, uses one network per mode for seven modes and models the full strain over all orientations for aligned-spin binaries, with a mean mismatch of 2.9 × 10⁻⁵ with NR on validation simulations ([arXiv:2609.03025](https://arxiv.org/abs/2609.03025)). The same strategy now underlies collaborative surrogates for other systems, and I contribute to an autoencoder-based surrogate ([arXiv:2602.00203](https://arxiv.org/abs/2602.00203)).
+
+## GPU-accelerated Bayesian inference {#inference}
+
+![](assets/research/inference.svg){width=240 fig-align="left" fig-alt=""}
+
+Neural surrogates are fastest when they generate many waveforms at once. I work on likelihoods and samplers designed to exploit this, so that full Bayesian parameter estimation with NR-faithful models becomes cheap enough for routine use.
+
+Related published work: normalising flows for parameter estimation from time-frequency representations of detector data ([arXiv:2505.08089](https://arxiv.org/abs/2505.08089)), and conditional variational autoencoders for microlensed gravitational waves ([arXiv:2412.00566](https://arxiv.org/abs/2412.00566)).
+
+## Machine-learning searches in detector data {#searches}
+
+![](assets/research/searches.svg){width=240 fig-align="left" fig-alt=""}
+
+I develop deep-learning methods to detect compact-binary signals in real interferometer noise, and study how network architecture and training data affect what such models learn. I compared ten time-series architectures for parameter regression in real noise and showed that the waveform approximant used for training measurably changes the result ([Mach. Learn.: Sci. Technol. 5, 015036](https://doi.org/10.1088/2632-2153/ad2972)). I have also contributed to deep-learning classification of core-collapse supernova signals ([arXiv:2403.04938](https://arxiv.org/abs/2403.04938)).
+
+As a member of the Virgo Collaboration since 2021, I work in the coherent WaveBurst group on burst searches and pipeline development ([arXiv:2510.21411](https://arxiv.org/abs/2510.21411)), including the search for gravitational waves from SN 2023ixf ([arXiv:2410.16565](https://arxiv.org/abs/2410.16565)).
+
+## Neural closures for relativistic (M)HD {#closures}
+
+![](assets/research/closures.svg){width=240 fig-align="left" fig-alt=""}
+
+Large-eddy simulations of turbulent relativistic flows rely on sub-grid closures, and generic data-driven closures do not respect the symmetries of the problem. With collaborators, I develop neural sub-grid models for relativistic hydrodynamics and magnetohydrodynamics that are Lorentz-covariant by construction, bringing to fluid modelling the same principle as my surrogate work: machine-learning models are most reliable when the physics is built into their structure.

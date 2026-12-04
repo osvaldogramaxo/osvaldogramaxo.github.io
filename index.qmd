@@ -1,3 +1,44 @@
 ---
-title: "Osvaldo Gramaxo de Freitas"
+pagetitle: "Osvaldo Gramaxo de Freitas"
+description: "Machine learning for gravitational-wave astronomy: neural surrogates of numerical relativity, fast inference and searches in detector data."
 ---
+
+::: {.hero}
+![](assets/photo.png){.photo fig-alt="Photo of Osvaldo Gramaxo de Freitas"}
+
+::: {}
+# Osvaldo Gramaxo de Freitas {.unnumbered}
+
+[PhD candidate in Physics · Universitat de València & Universidade do Minho]{.role}
+
+I build machine-learning models of gravitational waveforms that are faithful to numerical relativity, and the inference and search methods that use them. My neural surrogate DANSur generates over a million NR-accurate waveforms in under a tenth of a second on a GPU. I am a member of the Virgo Collaboration, working in the coherent WaveBurst group.
+
+::: {.link-pills}
+[ORCID](https://orcid.org/0000-0002-2898-1256)
+[GitHub](https://github.com/osvaldogramaxo)
+[INSPIRE](https://inspirehep.net/authors/1903474)
+[CV (PDF)](cv/cv-public.pdf)
+<a href="#" class="email-link" data-u="ogf1996" data-d="gmail.com">Email</a>
+:::
+
+::: {.news}
+**Recent**
+
+- Sep 2026 · [DANSur_HM preprint on arXiv](https://arxiv.org/abs/2609.03025)
+- Nov 2026 · PhD thesis completed; defence early 2027
+:::
+:::
+:::
+
+## Research
+
+```{=html}
+<div class="research-grid">
+<a class="research-card" href="research.html#surrogates"><img src="assets/research/surrogates.svg" alt=""><span class="body"><strong>Neural surrogates of numerical relativity</strong><span>Pre-trained on approximants, fine-tuned on NR: NR accuracy at GPU speed.</span></span></a>
+<a class="research-card" href="research.html#inference"><img src="assets/research/inference.svg" alt=""><span class="body"><strong>GPU-accelerated Bayesian inference</strong><span>Likelihoods and samplers built to use fast neural waveform models.</span></span></a>
+<a class="research-card" href="research.html#searches"><img src="assets/research/searches.svg" alt=""><span class="body"><strong>Machine-learning searches in detector data</strong><span>Deep-learning methods for finding signals in real interferometer noise.</span></span></a>
+<a class="research-card" href="research.html#closures"><img src="assets/research/closures.svg" alt=""><span class="body"><strong>Neural closures for relativistic (M)HD</strong><span>Sub-grid models that respect Lorentz covariance by construction.</span></span></a>
+</div>
+```
+
+<script src="assets/email.js"></script>
