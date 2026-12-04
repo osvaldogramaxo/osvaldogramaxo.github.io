@@ -1,0 +1,261 @@
+{
+ "hits": {
+  "total": 5,
+  "hits": [
+   {
+    "metadata": {
+     "control_number": 2857001,
+     "document_type": [
+      "article"
+     ],
+     "titles": [
+      {
+       "title": "Deep learning powered numerical relativity surrogate for binary black hole waveforms"
+      }
+     ],
+     "authors": [
+      {
+       "full_name": "Gramaxo Freitas, Osvaldo",
+       "ids": [
+        {
+         "schema": "ORCID",
+         "value": "0000-0002-2898-1256"
+        }
+       ]
+      },
+      {
+       "full_name": "Theodoropoulos, Anastasios"
+      },
+      {
+       "full_name": "Villanueva, Nino"
+      },
+      {
+       "full_name": "Fernandes, Tiago"
+      },
+      {
+       "full_name": "Nunes, Solange"
+      },
+      {
+       "full_name": "Font, José A."
+      },
+      {
+       "full_name": "Onofre, António"
+      },
+      {
+       "full_name": "Torres-Forné, Alejandro"
+      },
+      {
+       "full_name": "Martín-Guerrero, José D."
+      }
+     ],
+     "author_count": 9,
+     "publication_info": [
+      {
+       "journal_title": "Phys.Rev.D",
+       "journal_volume": "112",
+       "artid": "043026",
+       "year": 2025
+      }
+     ],
+     "arxiv_eprints": [
+      {
+       "value": "2412.06946"
+      }
+     ],
+     "dois": [
+      {
+       "value": "10.1103/7bkx-hs53"
+      }
+     ],
+     "earliest_date": "2024-12-09"
+    }
+   },
+   {
+    "metadata": {
+     "control_number": 3050001,
+     "document_type": [
+      "article"
+     ],
+     "titles": [
+      {
+       "title": "DANSur_HM: Modularly incorporating higher modes in a deep learning based gravitational-wave surrogate"
+      }
+     ],
+     "authors": [
+      {
+       "full_name": "Gramaxo Freitas, Osvaldo",
+       "ids": [
+        {
+         "schema": "ORCID",
+         "value": "0000-0002-2898-1256"
+        }
+       ]
+      },
+      {
+       "full_name": "Theodoropoulos, Anastasios"
+      },
+      {
+       "full_name": "Font, José A."
+      }
+     ],
+     "author_count": 7,
+     "arxiv_eprints": [
+      {
+       "value": "2609.03025"
+      }
+     ],
+     "earliest_date": "2026-09-03"
+    }
+   },
+   {
+    "metadata": {
+     "control_number": 2840001,
+     "document_type": [
+      "article"
+     ],
+     "titles": [
+      {
+       "title": "Search for gravitational waves emitted from SN 2023ixf"
+      }
+     ],
+     "authors": [
+      {
+       "full_name": "Author0, A."
+      },
+      {
+       "full_name": "Author1, A."
+      },
+      {
+       "full_name": "Author2, A."
+      },
+      {
+       "full_name": "Author3, A."
+      },
+      {
+       "full_name": "Author4, A."
+      },
+      {
+       "full_name": "Author5, A."
+      },
+      {
+       "full_name": "Author6, A."
+      },
+      {
+       "full_name": "Author7, A."
+      },
+      {
+       "full_name": "Author8, A."
+      },
+      {
+       "full_name": "Author9, A."
+      }
+     ],
+     "author_count": 1600,
+     "collaborations": [
+      {
+       "value": "LIGO Scientific"
+      },
+      {
+       "value": "Virgo"
+      },
+      {
+       "value": "KAGRA"
+      }
+     ],
+     "arxiv_eprints": [
+      {
+       "value": "2410.16565"
+      }
+     ],
+     "earliest_date": "2024-10-21"
+    }
+   },
+   {
+    "metadata": {
+     "control_number": 2700001,
+     "document_type": [
+      "conference paper"
+     ],
+     "titles": [
+      {
+       "title": "A proceedings contribution"
+      }
+     ],
+     "authors": [
+      {
+       "full_name": "Gramaxo Freitas, Osvaldo",
+       "ids": [
+        {
+         "schema": "ORCID",
+         "value": "0000-0002-2898-1256"
+        }
+       ]
+      }
+     ],
+     "author_count": 1,
+     "earliest_date": "2023-05-01"
+    }
+   },
+   {
+    "metadata": {
+     "control_number": 2600001,
+     "document_type": [
+      "article"
+     ],
+     "titles": [
+      {
+       "title": "Deep-learning classification and parameter inference of rotational core-collapse supernovae"
+      }
+     ],
+     "authors": [
+      {
+       "full_name": "Nunes, Solange"
+      },
+      {
+       "full_name": "Escrig, Gabriel"
+      },
+      {
+       "full_name": "Gramaxo Freitas, Osvaldo",
+       "ids": [
+        {
+         "schema": "ORCID",
+         "value": "0000-0002-2898-1256"
+        }
+       ]
+      },
+      {
+       "full_name": "Font, José A."
+      }
+     ],
+     "author_count": 7,
+     "publication_info": [
+      {
+       "journal_title": "Phys.Rev.D",
+       "journal_volume": "111",
+       "artid": "019901",
+       "year": 2025,
+       "material": "erratum"
+      },
+      {
+       "journal_title": "Phys.Rev.D",
+       "journal_volume": "110",
+       "artid": "064037",
+       "year": 2024
+      }
+     ],
+     "arxiv_eprints": [
+      {
+       "value": "2403.04938"
+      }
+     ],
+     "dois": [
+      {
+       "value": "10.1103/PhysRevD.110.064037"
+      }
+     ],
+     "earliest_date": "2024-03-07"
+    }
+   }
+  ]
+ }
+}
