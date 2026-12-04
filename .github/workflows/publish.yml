@@ -1,0 +1,81 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays 05:17 UTC: refresh publications from INSPIRE
+  workflow_dispatch:        # "Run workflow" button: refresh and publish now
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refresh publications from INSPIRE
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          python scripts/fetch_publications.py
+          python scripts/build_publications.py
+          if [ -n "$(git status --porcelain data/inspire.json _generated/publications.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/inspire.json _generated/publications.md
+            git commit -m "chore: update publications from INSPIRE"
+            git pull --rebase
+            git push
+          fi
+        # Commits made with GITHUB_TOKEN do not trigger this workflow again,
+        # so this same job goes on to build and deploy.
+
+      - name: Unit tests
+        run: python -m pytest -q --ignore=tests/test_confidentiality.py
+
+      - name: Compile public CV
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv-public.tex
+          working_directory: cv
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.6.40
+
+      - name: Render site
+        run: quarto render
+
+      - name: Check nothing confidential is published
+        run: |
+          sudo apt-get install -y -q poppler-utils
+          python -m pytest -q tests/test_confidentiality.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
