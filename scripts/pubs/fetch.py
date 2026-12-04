@@ -6,6 +6,8 @@ from pathlib import Path
 
 import requests
 
+from pubs.model import COLLAB_AUTHOR_THRESHOLD, _is_me
+
 INSPIRE_URL = "https://inspirehep.net/api/literature"
 AUTHORS_URL = "https://inspirehep.net/api/authors"
 FIELDS = ",".join([
@@ -13,6 +15,7 @@ FIELDS = ",".join([
     "publication_info", "arxiv_eprints", "dois", "document_type", "earliest_date", "control_number",
 ])
 PAGE_SIZE = 100
+KEEP_AUTHORS = 10
 TIMEOUT = 30
 
 
@@ -50,6 +53,17 @@ def find_author_recid(orcid: str, session) -> int | None:
     return hits[0]["metadata"]["control_number"] if hits else None
 
 
+def slim_record(record: dict) -> dict:
+    """Drop most names from collaboration-sized author lists (thousands of names that are never
+    displayed), keeping the first few and the site owner, so the cache stays small."""
+    authors = record.get("authors", [])
+    count = record.get("author_count", len(authors))
+    if count < COLLAB_AUTHOR_THRESHOLD or len(authors) <= KEEP_AUTHORS:
+        return record
+    kept = authors[:KEEP_AUTHORS] + [a for a in authors[KEEP_AUTHORS:] if _is_me(a)]
+    return {**record, "authors": kept, "author_count": count}
+
+
 def fetch_records(orcid: str, session) -> list[dict]:
     """All literature on the author's INSPIRE profile. The ORCID search alone only finds
     papers where the ORCID is attached to the author entry, which misses most of them."""
@@ -57,8 +71,8 @@ def fetch_records(orcid: str, session) -> list[dict]:
     if recid is not None:
         records = _query_all(f"authors.recid:{recid}", session)
         if records:
-            return records
-    return _query_all(f"orcid:{orcid}", session)
+            return [slim_record(r) for r in records]
+    return [slim_record(r) for r in _query_all(f"orcid:{orcid}", session)]
 
 
 def update_cache(new: list[dict], cache_path: Path, min_ratio: float = 0.7, *, now: str) -> bool:

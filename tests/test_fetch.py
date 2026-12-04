@@ -130,3 +130,26 @@ def test_cli_never_fails(tmp_path, capsys):
 def test_fields_include_author_profile_link():
     from pubs.fetch import FIELDS
     assert "authors.record" in FIELDS.split(",")
+
+
+def test_large_author_lists_trimmed_but_me_kept():
+    from pubs.fetch import slim_record
+    me = {"full_name": "Freitas, Osvaldo G.", "record": {"$ref": "https://inspirehep.net/api/authors/1903474"}}
+    authors = [{"full_name": f"A{i}, B."} for i in range(1600)]
+    authors[900] = me
+    r = slim_record({"control_number": 1, "author_count": 1600, "authors": authors})
+    assert len(r["authors"]) <= 11
+    assert me in r["authors"]
+    assert r["author_count"] == 1600
+
+
+def test_short_author_lists_untouched():
+    from pubs.fetch import slim_record
+    authors = [{"full_name": f"A{i}, B."} for i in range(9)]
+    assert slim_record({"author_count": 9, "authors": authors})["authors"] == authors
+
+
+def test_fetch_records_returns_slim_records():
+    big = [{"control_number": 1, "author_count": 500, "authors": [{"full_name": f"A{i}, B."} for i in range(500)]}]
+    s = FakeSession({"authors.recid:1903474": big})
+    assert len(fetch_records("0000-0002-2898-1256", s)[0]["authors"]) <= 11
