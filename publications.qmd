@@ -2,6 +2,6 @@
 title: "Publications"
 ---
 
-Papers are listed automatically from [INSPIRE-HEP](https://inspirehep.net/literature?q=orcid%3A0000-0002-2898-1256&sort=mostrecent). See also my [ORCID profile](https://orcid.org/0000-0002-2898-1256).
+Papers are listed automatically from [INSPIRE-HEP](https://inspirehep.net/authors/1903474). See also my [ORCID profile](https://orcid.org/0000-0002-2898-1256).
 
 {{< include _generated/publications.md >}}
