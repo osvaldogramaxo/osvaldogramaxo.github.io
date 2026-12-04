@@ -86,4 +86,6 @@ def test_no_banned_phrase_in_tracked_files():
         pytest.skip("No private pattern list here.")
     tracked = subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True, text=True).stdout.split()
     files = [REPO / t for t in tracked if not t.endswith((".png", ".pdf", "inspire.json"))]
+    # Skip binaries (images, GIFs): random bytes can match short patterns. Same NUL test as git.
+    files = [f for f in files if b"\0" not in f.read_bytes()[:8000]]
     assert find_leaks(files, patterns, web_only=False) == []
