@@ -11,7 +11,8 @@
 #             the entry here is ignored automatically, so there are no duplicates.
 #
 # overrides:  tweaks to papers INSPIRE does list. "match" picks the paper by
-#             doi, arxiv or id. Then any of:
+#             doi (e.g. 10.1103/7bkx-hs53), arxiv (e.g. 2412.06946) or inspire
+#             (the record number in the INSPIRE address, e.g. 2857001). Then any of:
 #               badge:  text shown in the coloured badge (replaces "First author")
 #               pin:    true  -> shown first in its list
 #               note:   short line shown under the paper

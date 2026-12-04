@@ -129,3 +129,25 @@ def test_build_with_cache(tmp_path):
 def test_names_do_not_break():
     out = format_authors(paper(authors=["J. A. Font", "P. Melo-Pinto"], me_index=None))
     assert out == "J. A. Font, P. Melo‑Pinto"
+
+
+def _cache(tmp_path, hits):
+    cache = tmp_path / "inspire.json"
+    cache.write_text(json.dumps({"fetched_at": "2026-12-01T05:17:00+00:00", "hits": hits}))
+    return cache
+
+
+def test_build_skips_malformed_record(tmp_path, capsys):
+    hits = [h["metadata"] for h in json.loads((REPO / "tests/fixtures/inspire_sample.json").read_text())["hits"]["hits"]]
+    hits.append({"control_number": 99, "document_type": ["article"]})  # no titles
+    out = tmp_path / "p.md"
+    build_publications.main(cache=_cache(tmp_path, hits), manual=REPO / "data" / "publications-manual.yml", out=out)
+    assert "Deep learning powered" in out.read_text()
+    assert "::warning::" in capsys.readouterr().out
+
+
+def test_build_warns_unmatched_override(tmp_path, capsys):
+    manual = tmp_path / "m.yml"
+    manual.write_text("overrides:\n  - match: {arxiv: '9999.99999'}\n    pin: true\n")
+    build_publications.main(cache=_cache(tmp_path, []), manual=manual, out=tmp_path / "p.md")
+    assert "9999.99999" in capsys.readouterr().out

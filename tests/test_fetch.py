@@ -153,3 +153,13 @@ def test_fetch_records_returns_slim_records():
     big = [{"control_number": 1, "author_count": 500, "authors": [{"full_name": f"A{i}, B."} for i in range(500)]}]
     s = FakeSession({"authors.recid:1903474": big})
     assert len(fetch_records("0000-0002-2898-1256", s)[0]["authors"]) <= 11
+
+
+def test_malformed_author_lookup_raises_fetch_error():
+    class Bad(FakeSession):
+        def get(self, url, params=None, timeout=None):
+            if url.endswith("/authors"):
+                return FakeResp({"hits": {"total": 1, "hits": [{"oops": 1}]}})
+            return super().get(url, params, timeout)
+    with pytest.raises(FetchError):
+        fetch_records("0000-0002-2898-1256", Bad())

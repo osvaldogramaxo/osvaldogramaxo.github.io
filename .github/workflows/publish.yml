@@ -62,6 +62,8 @@ jobs:
         run: quarto render
 
       - name: Check nothing confidential is published
+        env:
+          CONFIDENTIAL_PATTERNS: ${{ secrets.CONFIDENTIAL_PATTERNS }}
         run: |
           sudo apt-get install -y -q poppler-utils
           python -m pytest -q tests/test_confidentiality.py

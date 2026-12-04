@@ -60,3 +60,37 @@ def test_override_journal_correction():
                 {"extra": [], "overrides": [{"match": {"doi": "10.1088/1361-6382/ac0455"},
                                              "journal": "Class. Quant. Grav. 38, 155010"}]})
     assert out[0]["journal"] == "Class. Quant. Grav. 38, 155010"
+
+
+import pytest
+
+
+@pytest.mark.parametrize("arxiv", ["arXiv:2609.03025", "2609.03025v2", " 2609.03025 ", "https://arxiv.org/abs/2609.03025v1"])
+def test_extra_dedup_arxiv_forms(arxiv):
+    papers = [inspire_paper(arxiv="2609.03025", doi=None)]
+    out = merge(papers, {"extra": [dict(EXTRA, doi=None, arxiv=arxiv)], "overrides": []})
+    assert len(out) == 1
+
+
+@pytest.mark.parametrize("doi", ["https://doi.org/10.1103/X", "http://dx.doi.org/10.1103/x", "doi:10.1103/x"])
+def test_override_matches_doi_forms(doi):
+    out = merge([inspire_paper(doi="10.1103/x")], {"extra": [], "overrides": [{"match": {"doi": doi}, "badge": "B"}]})
+    assert out[0]["badge"] == "B"
+
+
+@pytest.mark.parametrize("match", [{"id": 1}, {"id": "1"}, {"inspire": 1}, {"id": "inspire:1"}])
+def test_override_matches_inspire_record_number(match):
+    out = merge([inspire_paper(id="inspire:1")], {"extra": [], "overrides": [{"match": match, "hidden": True}]})
+    assert out == []
+
+
+def test_unmatched_overrides_reported():
+    from pubs.manual import unmatched_overrides
+    manual = {"extra": [], "overrides": [{"match": {"doi": "10.1103/x"}, "badge": "B"},
+                                         {"match": {"arxiv": "9999.99999"}, "pin": True}]}
+    assert unmatched_overrides([inspire_paper(doi="10.1103/x")], manual) == [{"arxiv": "9999.99999"}]
+
+
+def test_authors_given_as_string_are_split():
+    out = merge([], {"extra": [dict(EXTRA, authors="R. Silva, O. Gramaxo Freitas, P. Melo-Pinto")], "overrides": []})
+    assert out[0]["authors"] == ["R. Silva", "O. Gramaxo Freitas", "P. Melo-Pinto"]

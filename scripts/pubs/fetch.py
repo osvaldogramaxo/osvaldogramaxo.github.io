@@ -48,9 +48,9 @@ def find_author_recid(orcid: str, session) -> int | None:
                            timeout=TIMEOUT)
         resp.raise_for_status()
         hits = resp.json()["hits"]["hits"]
-    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        return hits[0]["metadata"]["control_number"] if hits else None
+    except (requests.RequestException, ValueError, KeyError, TypeError, IndexError) as exc:
         raise FetchError(f"INSPIRE author lookup failed: {exc}") from exc
-    return hits[0]["metadata"]["control_number"] if hits else None
 
 
 def slim_record(record: dict) -> dict:

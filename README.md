@@ -8,7 +8,10 @@ edits can be made in the GitHub web editor (open a file, click the pencil icon, 
 
 ## One-time setup
 
-Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Settings → Secrets and variables → Actions → New repository secret named
+   `CONFIDENTIAL_PATTERNS`, containing the private list of phrases that must never be published
+   (one per line). Without it, the site is not deployed.
 
 ## Publications
 
@@ -36,9 +39,9 @@ The Publications page is built from INSPIRE-HEP (author profile 1903474, found t
 ## Safety check
 
 Before every deployment, `tests/test_confidentiality.py` scans the built site and the public CV
-for unpublished results and private details (see the list in `scripts/check_confidentiality.py`).
-If anything matches, the site is not published. When a result is published and you want to
-mention it, remove its pattern from that list in the same commit.
+for the phrases in the `CONFIDENTIAL_PATTERNS` secret. If anything matches, the site is not
+published. The list is deliberately not stored in this public repository. When a result is
+published and you want to mention it, remove its line from the secret first.
 
 ## Building locally (optional)
 

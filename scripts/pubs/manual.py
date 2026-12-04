@@ -14,8 +14,20 @@ def load_manual(path: Path) -> dict:
     return {"extra": data.get("extra") or [], "overrides": data.get("overrides") or []}
 
 
-def _norm(value) -> str | None:
-    return str(value).strip().lower() if value else None
+def _norm(value, kind: str = "") -> str | None:
+    """Normalise identifiers so common spellings compare equal:
+    arXiv:2609.03025v2 -> 2609.03025, https://doi.org/10.X/Y -> 10.x/y, 123 -> inspire:123."""
+    if value is None or str(value).strip() == "":
+        return None
+    v = str(value).strip().lower()
+    if kind == "doi":
+        v = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", v)
+    elif kind == "arxiv":
+        v = re.sub(r"^(https?://arxiv\.org/abs/|arxiv:)", "", v)
+        v = re.sub(r"v\d+$", "", v)
+    elif kind == "id" and v.isdigit():
+        v = f"inspire:{v}"
+    return v
 
 
 def _slug(text: str) -> str:
@@ -23,7 +35,10 @@ def _slug(text: str) -> str:
 
 
 def _extra_to_paper(entry: dict) -> dict:
-    authors = list(entry.get("authors", []))
+    authors = entry.get("authors", [])
+    if isinstance(authors, str):
+        authors = [a.strip() for a in authors.split(",") if a.strip()]
+    authors = list(authors)
     me_index = next((i for i, a in enumerate(authors) if "Gramaxo" in a), None)
     doi = entry.get("doi")
     return {
@@ -46,17 +61,27 @@ def _extra_to_paper(entry: dict) -> dict:
 
 
 def _matches(paper: dict, match: dict) -> bool:
-    return any(
-        _norm(match.get(k)) is not None and _norm(match.get(k)) == _norm(paper.get(k))
-        for k in ("doi", "arxiv", "id")
-    )
+    match = dict(match)
+    if "inspire" in match:
+        match.setdefault("id", match.pop("inspire"))
+    for k in ("doi", "arxiv", "id"):
+        want = _norm(match.get(k), k)
+        if want is not None and want == _norm(paper.get(k), k):
+            return True
+    return False
+
+
+def unmatched_overrides(papers: list[dict], manual: dict) -> list[dict]:
+    """The `match` of every override that fits no paper (likely a typo)."""
+    return [ov.get("match") or {} for ov in manual.get("overrides", [])
+            if not any(_matches(p, ov.get("match") or {}) for p in papers)]
 
 
 def merge(papers: list[dict], manual: dict) -> list[dict]:
-    known = {_norm(p.get(k)) for p in papers for k in ("doi", "arxiv")} - {None}
+    known = {_norm(p.get(k), k) for p in papers for k in ("doi", "arxiv")} - {None}
     out = [dict(p) for p in papers]
     for entry in manual.get("extra", []):
-        if {_norm(entry.get("doi")), _norm(entry.get("arxiv"))} & known:
+        if {_norm(entry.get("doi"), "doi"), _norm(entry.get("arxiv"), "arxiv")} & known:
             continue
         out.append(_extra_to_paper(entry))
     for ov in manual.get("overrides", []):
