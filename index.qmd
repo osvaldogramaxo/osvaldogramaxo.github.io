@@ -24,8 +24,8 @@ I build machine-learning models of gravitational waveforms that are faithful to 
 ::: {.news}
 **Recent**
 
-- Sep 2026 · [DANSur_HM preprint on arXiv](https://arxiv.org/abs/2609.03025)
 - Nov 2026 · PhD thesis completed; defence early 2027
+- Sep 2026 · [DANSur_HM preprint on arXiv](https://arxiv.org/abs/2609.03025)
 :::
 :::
 :::
