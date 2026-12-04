@@ -9,7 +9,9 @@ project:
   resources:
     - assets/
     - cv/cv-public.pdf
-  pre-render: python scripts/build_publications.py
+  pre-render:
+    - python scripts/build_publications.py
+    - python scripts/build_repos.py
 
 website:
   title: "Osvaldo Gramaxo de Freitas"

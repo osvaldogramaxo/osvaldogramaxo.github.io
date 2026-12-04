@@ -1,3 +1,63 @@
 ---
 title: "CV"
 ---
+
+[Download CV (PDF)](cv/cv-public.pdf){.btn .btn-outline-primary}
+
+## Education
+
+::: {.cv-entry}
+[2021 – defence early 2027]{.when} **PhD in Physics (co-tutelle)**, Universitat de València & Universidade do Minho
+:::
+Thesis: *Application of deep learning networks to GW Astronomy*. Supervisors: Prof. José A. Font and Prof. António Onofre. FCT doctoral fellowship.
+
+::: {.cv-entry}
+[2018 – 2021]{.when} **MSc in Physics**, Universidade do Minho
+:::
+Thesis: *Gravitational Waves from Compact Binary Mergers*.
+
+::: {.cv-entry}
+[2015 – 2018]{.when} **BSc in Engineering Physics**, Universidade do Minho
+:::
+
+## Research experience
+
+::: {.cv-entry}
+[Sep 2021 – present]{.when} **Doctoral Researcher**, Universitat de València & Universidade do Minho / CF-UM-UP
+:::
+Neural surrogates of numerical-relativity waveforms (DANSur, DANSur_HM), deep-learning searches and parameter inference in real detector noise.
+
+::: {.cv-entry}
+[2021 – present]{.when} **Member, Virgo Collaboration**, coherent WaveBurst group
+:::
+Offline burst searches of O4b, the search for gravitational waves from SN 2023ixf, and contributions to pycWB.
+
+::: {.cv-entry}
+[Feb 2021 – Sep 2022]{.when} **Research Fellow**, LIP, hosted at CF-UM-UP
+:::
+Deep learning for gravitational-wave detection and parameter inference.
+
+::: {.cv-entry}
+[2023 – 2024]{.when} **Interdisciplinary collaboration**, deep learning for agricultural imaging
+:::
+Sugar-content estimation in wine grapes from hyperspectral images.
+
+::: {.cv-entry}
+[Jul – Sep 2019]{.when} **Summer Research Intern**, LIP-Minho
+:::
+Reproduced results of three Pierre Auger Collaboration publications from public cosmic-ray data.
+
+## Service, talks and outreach
+
+- Programme Committee member, *Machine Learning Meets Differential Equations* (ML-DE) workshop, University of Bologna (2025)
+- Tutorial on cWB-2G online trigger follow-up, Virgo Week (July 2023)
+- Public talk on gravitational waves, Astronomy Summer School, Instituto Superior Técnico, Lisbon (2022)
+- Organiser, CERN International Masterclass, LIP-Minho (2022)
+- 4th G2Net Training School on machine learning for GW astronomy, Thessaloniki (2023)
+
+## Skills
+
+**Machine learning:** deep learning (CNNs, temporal convolutional networks, autoencoders, CVAEs, normalising flows), surrogate modelling, simulation-based inference.\
+**Data analysis:** Bayesian inference (bilby, nessai, pocoMC), GW search pipelines (cWB), time-series analysis.\
+**Programming:** Python (PyTorch, NumPy/SciPy, JAX), Julia, C; GPU computing.\
+**Languages:** Portuguese (native), English (C2), Spanish (C1), Italian (B1), French (A2).

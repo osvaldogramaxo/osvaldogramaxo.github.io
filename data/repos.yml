@@ -1,0 +1,7 @@
+# Repositories listed on the Code page. Add only public repositories that are
+# safe to show (nothing tied to unpublished work). Example:
+#
+# - name: my-repo
+#   url: https://github.com/osvaldogramaxo/my-repo
+#   description: One line on what it does.
+[]

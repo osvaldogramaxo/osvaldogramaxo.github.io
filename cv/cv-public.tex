@@ -1,0 +1,146 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{marvosym}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\definecolor{band}{gray}{0.88}
+\definecolor{accent}{RGB}{40,70,120}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\titleformat{\section}{\large\sffamily\scshape\color{accent}}{}{0em}{}[{\color{accent}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+
+% \entry{title}{dates}{institution}{details}
+\newcommand{\entry}[4]{%
+  {\sffamily\bfseries #1}\hfill{\small #2}\\
+  {\itshape #3}\par
+  \ifx&#4&\else\vspace{1pt}#4\par\fi
+  \vspace{5pt}}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,parsep=0pt,topsep=1pt,label={\color{accent}\textbullet}}
+\newcommand{\me}{\underline{O.~Gramaxo~Freitas}}
+
+\begin{document}
+
+% ---------------- Header ----------------
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[band] (current page.north west) rectangle ([yshift=-4.3cm]current page.north east);
+\end{tikzpicture}
+\vspace*{-0.9cm}
+\begin{minipage}[c]{0.15\textwidth}
+  \vspace{-0.5cm}
+  \includegraphics[width=\linewidth]{photo.png}
+\end{minipage}\hspace{0.03\textwidth}%
+\begin{minipage}[c]{0.47\textwidth}
+  {\huge\sffamily Osvaldo\\[2pt] Gramaxo de Freitas}\\[6pt]
+  {\sffamily PhD candidate in Physics\\ Gravitational-wave astronomy \& machine learning}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.33\textwidth}\small
+  \Letter\ \href{mailto:ogf1996@gmail.com}{ogf1996@gmail.com}\\[2pt]
+  \Mundus\ València, Spain\\[2pt]
+  ORCID: \href{https://orcid.org/0000-0002-2898-1256}{0000-0002-2898-1256}\\[2pt]
+  GitHub: \href{https://github.com/osvaldogramaxo}{github.com/osvaldogramaxo}
+\end{minipage}
+\vspace{0.75cm}
+
+% ---------------- Body ----------------
+\section{Research interests}
+Machine learning for gravitational-wave (GW) astronomy and relativistic astrophysics: neural-network surrogates of numerical-relativity waveforms, massively parallel Bayesian and simulation-based inference, deep-learning searches in real detector noise, and physics-consistent neural closures for relativistic MHD turbulence.
+
+\section{Education}
+\entry{PhD in Physics (co-tutelle)}{2021 -- defence expected early 2027}
+{Universitat de València (Spain) \& Universidade do Minho (Portugal)}
+{Thesis: \emph{Application of deep learning networks to GW Astronomy} (completed November 2026).\\
+Supervisors: Prof.\ José A.\ Font (València), Prof.\ António Onofre (Minho). FCT doctoral fellowship.}
+\entry{MSc in Physics}{2018 -- 2021}
+{Universidade do Minho, Portugal}
+{Thesis: \emph{Gravitational Waves from Compact Binary Mergers}. }
+\entry{BSc in Engineering Physics}{2015 -- 2018}
+{Universidade do Minho, Portugal}{}
+
+\section{Research experience}
+\entry{Doctoral Researcher}{Sep 2021 -- present}
+{Universitat de València \& Universidade do Minho / Centro de Física (CF-UM-UP)}
+{\begin{itemize}
+\item Introduced a pre-train/fine-tune strategy for neural surrogates of numerical-relativity (NR) waveforms: DANSur (published as NRSurNN3dq4) reaches median mismatches of a few $10^{-5}$ with NR and generates $>10^{6}$ waveforms in $<0.1$\,s on a GPU; the seven-mode extension DANSur\_HM generates $>6\times10^{5}$ waveforms/s.
+\item Developed a deep-learning search for binary-black-hole signals in real detector noise.
+\item Benchmarked ten time-series architectures and four waveform approximants for parameter regression in real noise.
+\item Proposed the normalising-flow estimator for time-frequency inference (GP15); advised on CVAE parameter estimation of microlensed GWs; contributed to core-collapse supernova classification and inference.
+\end{itemize}}
+\entry{Member, Virgo Collaboration -- coherent WaveBurst (cWB-2G) group}{2021 -- present}
+{LIGO--Virgo--KAGRA}
+{\begin{itemize}
+\item Offline cWB-2G burst searches of O4b: production runs and testing of XGBoost post-processing configurations; automation and analysis scripts.
+\item Data analysis for the search for GWs from SN~2023ixf; contributions to pycWB, the Python rewrite of the pipeline.
+\end{itemize}}
+\entry{Research Fellow}{Feb 2021 -- Sep 2022}
+{LIP -- Laboratory of Instrumentation and Experimental Particle Physics, hosted at CF-UM-UP, Portugal}
+{\begin{itemize}
+\item Deep learning for GW detection and parameter inference (lead author, \emph{Class.\ Quantum Grav.}, 2021).
+\end{itemize}}
+\entry{Interdisciplinary collaboration: deep learning for agricultural imaging}{2023 -- 2024}
+{With R.~Silva and P.~Melo-Pinto}
+{\begin{itemize}
+\item Two papers on sugar-content estimation in wine grapes from hyperspectral images: dimensionality reduction and model generalisation.
+\end{itemize}}
+\entry{Summer Research Intern}{Jul -- Sep 2019}
+{LIP-Minho, Portugal}
+{\begin{itemize}
+\item Reproduced results of three Pierre Auger Collaboration publications from public cosmic-ray data, in Python.
+\end{itemize}}
+
+\section{Current projects}
+\textit{Leading:}
+\begin{itemize}
+\item Massively parallel Bayesian inference with neural surrogates: batched, GPU-native versions of the samplers pocoMC and nessai.
+\item Machine-learning searches in GW interferometer data (extension of the thesis search to O4 and multi-detector networks).
+\item Lorentz-covariant neural-network sub-grid stress models for turbulent special-relativistic MHD.
+\end{itemize}
+\vspace{2pt}\textit{Collaborations:}
+\begin{itemize}
+\item Neural surrogates for precessing binary black holes; for highly eccentric binaries; and for binary boson-star mergers.
+\item Reduced-order models of extreme-mass-ratio inspirals in scalar-field environments.
+\end{itemize}
+
+\section{Publications}
+4 first- or lead-author works (3 published, 1 preprint), 7 further peer-reviewed papers, and over 20 LIGO--Virgo--KAGRA collaboration papers. Full list at \href{https://osvaldogramaxo.github.io/publications.html}{osvaldogramaxo.github.io/publications}. First-author and lead-author works:
+\begin{itemize}
+\item \me\ \emph{et al.}, Deep learning powered numerical relativity surrogate for binary black hole waveforms, \emph{Phys.\ Rev.\ D} \textbf{112}, 043026 (2025).
+\item \me\ \emph{et al.}, DANSur\_HM: Modularly incorporating higher modes in a deep learning based gravitational-wave surrogate, arXiv:2609.03025 (2026).
+\item \me\ \emph{et al.}, Comparison of neural network architectures for feature extraction from binary black hole merger waveforms, \emph{Mach.\ Learn.: Sci.\ Technol.} \textbf{5}, 015036 (2024).
+\item J.~D.~Álvares, \ldots, \me\ \emph{et al.}, Exploring gravitational-wave detection and parameter inference using deep learning methods, \emph{Class.\ Quantum Grav.} \textbf{38}, 155010 (2021) (lead author; alphabetical order).
+\end{itemize}
+
+\section{Service, talks and outreach}
+\begin{itemize}
+\item Programme Committee member, \emph{Machine Learning Meets Differential Equations} (ML-DE) workshop, University of Bologna, Italy (2025).
+\item Tutorial on cWB-2G online trigger follow-up, Virgo Week (July 2023).
+\item Public talk on gravitational waves, Astronomy Summer School, Instituto Superior Técnico, Lisbon (2022).
+\item Organiser, CERN International Masterclass, LIP-Minho, Universidade do Minho (2022).
+\end{itemize}
+
+\section{Schools and training}
+\begin{itemize}
+\item 4th G2Net Training School on machine learning for gravitational-wave astronomy, Thessaloniki, Greece (2023).
+\end{itemize}
+
+\section{Skills}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\textbf{Machine learning} & Deep learning (CNNs, temporal convolutional networks, InceptionTime, autoencoders, CVAEs, normalising flows), surrogate modelling, simulation-based inference, anomaly detection, benchmarking and generalisation studies\\
+\textbf{Data analysis} & Bayesian inference (bilby, nessai, pocoMC), GW search pipelines (cWB, time slides, background estimation), time-series analysis, large scientific datasets\\
+\textbf{Programming} & Python (PyTorch, NumPy/SciPy; also JAX), Julia, basic C; Git/GitHub; GPU computing; collaborative open research software\\
+\textbf{Languages} & Portuguese (native), English (C2), Spanish (C1), Italian (B1), French (A2)\\
+\end{tabularx}
+
+\end{document}

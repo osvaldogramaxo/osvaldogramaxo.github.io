@@ -1,3 +1,7 @@
 ---
 title: "Code"
 ---
+
+My code is on GitHub: [github.com/osvaldogramaxo](https://github.com/osvaldogramaxo).
+
+{{< include _generated/repos.md >}}

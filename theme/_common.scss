@@ -51,8 +51,8 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .pub-footer { font-family: Inter, system-ui, sans-serif; font-size: .82rem; color: var(--og-muted); margin-top: 1.5rem; }
 
 /* CV + code */
-.cv-entry { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
-.cv-entry .when { font-family: Inter, system-ui, sans-serif; color: var(--og-muted); font-size: .9rem; white-space: nowrap; }
+.cv-entry p { margin: 1.1rem 0 .2rem; }
+.cv-entry .when { float: right; margin-left: 1rem; font-family: Inter, system-ui, sans-serif; color: var(--og-muted); font-size: .9rem; white-space: nowrap; }
 
 @media (max-width: 600px) {
   .hero { grid-template-columns: 1fr; gap: 1rem; }
@@ -60,6 +60,7 @@ h1, h2, h3 { letter-spacing: -0.01em; }
   .research-grid { grid-template-columns: 1fr; }
   .research-card { grid-template-columns: 84px minmax(0, 1fr); }
   .pub { grid-template-columns: 1fr; gap: .2rem; }
+  .cv-entry .when { float: none; display: block; margin: 0; }
 }
 
 /* Tabs readable in both themes */
