@@ -30,6 +30,6 @@ As a member of the Virgo Collaboration since 2021, I work in the coherent WaveBu
 
 ## Neural closures for relativistic (M)HD {#closures}
 
-![](assets/research/closures.gif){width=240 fig-align="left" fig-alt=""}
+<video src="assets/research/closures.mp4" width="240" autoplay muted loop playsinline aria-hidden="true" style="display:block; margin-bottom:1rem"></video>
 
 Large-eddy simulations of turbulent relativistic flows rely on sub-grid closures, and generic data-driven closures do not respect the symmetries of the problem. With collaborators, I develop neural sub-grid models for relativistic hydrodynamics and magnetohydrodynamics that are Lorentz-covariant by construction, bringing to fluid modelling the same principle as my surrogate work: machine-learning models are most reliable when the physics is built into their structure.
